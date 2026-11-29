@@ -10,4 +10,5 @@ New demos are planned as specs with [OpenSpec](https://github.com/Fission-AI/Ope
 |---|---|---|---|
 | Azure Cosmos DB | [Keyless with Managed Identity](azure-cosmos-db/keyless) | [Go keyless in Azure Cosmos DB](https://www.benjaminbork.com/blog/go-keyless-in-azure-cosmos-db/) | Bicep · .NET 10 · App Service |
 | Azure Cosmos DB | [Agent Kit test: Audio Blog](azure-cosmos-db/agent-kit) | [Agentic coding with the Azure Cosmos DB Agent Kit](https://www.benjaminbork.com/blog/agentic-coding-with-azure-cosmos-db-agent-kit/) | Bicep · .NET · Claude Code |
+| Azure SQL Database | [Passwordless with Microsoft Entra ID](azure-sql-database/passwordless) | [Go passwordless in Azure SQL Database](https://www.benjaminbork.com/blog/go-passwordless-in-azure-sql-database/) | Bicep · .NET 10 · App Service |
 | Microsoft Foundry | [Link an external agent](microsoft-foundry/how-to-link-an-external-agent-to-microsoft-foundry) | [How to link an external agent to Microsoft Foundry](https://www.benjaminbork.com/blog/how-to-link-an-external-agent-to-microsoft-foundry/) | Bicep · Python · Agent Framework · App Service |

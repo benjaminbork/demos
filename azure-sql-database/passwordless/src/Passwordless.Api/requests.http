@@ -1,0 +1,38 @@
+# Run "azd env get-values" for the URLs and paste them here.
+@local = http://localhost:5138
+@appA = https://app-a-....azurewebsites.net
+@appB = https://app-b-....azurewebsites.net
+@appC = https://app-c-....azurewebsites.net
+
+### Local: who am I? (your az login)
+GET {{local}}/whoami
+
+### App Service A: who am I? (managed identity, member of the App group)
+GET {{appA}}/whoami
+
+### App Service A: list todos
+GET {{appA}}/todos
+
+### App Service A: add a todo
+POST {{appA}}/todos
+Content-Type: application/json
+
+{ "title": "Written by App Service A" }
+
+### App Service B: add a todo
+POST {{appB}}/todos
+Content-Type: application/json
+
+{ "title": "Written by App Service B" }
+
+### App Service C: who am I? (own database user, read only)
+GET {{appC}}/whoami
+
+### App Service C: list todos works
+GET {{appC}}/todos
+
+### App Service C: add a todo fails with 403
+POST {{appC}}/todos
+Content-Type: application/json
+
+{ "title": "Written by App Service C" }

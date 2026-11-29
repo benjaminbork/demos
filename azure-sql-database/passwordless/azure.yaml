@@ -1,0 +1,38 @@
+name: azure-sql-passwordless
+metadata:
+  template: azure-sql-passwordless@0.0.1
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+# The same API runs three times, each App Service with its own managed identity.
+services:
+  app-a:
+    project: ./src/Passwordless.Api
+    language: dotnet
+    host: appservice
+  app-b:
+    project: ./src/Passwordless.Api
+    language: dotnet
+    host: appservice
+  app-c:
+    project: ./src/Passwordless.Api
+    language: dotnet
+    host: appservice
+
+# Database users and roles live inside the database, so Bicep can't create them.
+# This hook signs in as you (a member of the Admins group) and runs infra/sql/setup.sql.
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/hooks/postprovision.ps1
+      interactive: true
+      continueOnError: false
+    posix:
+      shell: sh
+      run: ./infra/hooks/postprovision.sh
+      interactive: true
+      continueOnError: false

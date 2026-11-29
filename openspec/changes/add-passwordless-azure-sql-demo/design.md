@@ -49,7 +49,7 @@ The deploying user runs it, so Azure SQL resolves the names in Entra ID on the u
 A `0.0.0.0` firewall rule (`AllowAllWindowsAzureIps`) lets the App Services connect. Private endpoints are out of scope (see proposal), and the README says this rule is a demo shortcut.
 
 ### One API project, three azd services
-`azure.yaml` lists services `app-a`, `app-b`, `app-c`, all with `project: ./src/Passwordless.Api` and `host: appservice`, matched to the App Services by the `azd-service-name` tag. All three run on one Linux App Service plan (B1, because three apps with Always On do not fit the free tier).
+`azure.yaml` lists services `app-a`, `app-b`, `app-c`, all with `project: ./src/Passwordless.Api` and `host: appservice`, matched to the App Services by the `azd-service-name` tag. All three run on one Linux App Service plan on the Free tier (F1). F1 needs no VM quota, which new subscriptions often lack for B1, as the keyless Cosmos DB demo found too. Always On is off, so apps sleep when idle and the first request wakes them.
 
 ### API: Microsoft.Data.SqlClient with Active Directory Default
 Connection string from app settings: `Server=tcp:<server>.database.windows.net;Database=<db>;Authentication=Active Directory Default;Encrypt=True`. In App Service this resolves to the system-assigned identity. Locally it resolves to the `az login` user. No credentials in the string.
@@ -65,13 +65,16 @@ Endpoints:
 
 ## Risks / Trade-offs
 
-- [The deployer's token was issued before they joined Admins, so the hook's first login lacks the group claim] → The hook requests a fresh token for `https://database.windows.net/` before running sqlcmd. If the login still fails, the README says to run `azd hooks run postprovision` again.
+- [The deployer's cached token was issued before they joined Admins, so the hook's first login lacks the group claim] → The hook retries a few times. If the login still fails, it tells the user to run `az logout`, `az login` and `azd hooks run postprovision`.
 - [Graph group membership for new managed identities takes a moment to show up] → `CREATE USER` uses the group, not the members, so it does not wait on membership. Apps A and B may get login errors for a few minutes after the first deploy. The README says so.
 - [Company tenants often block group creation for normal users] → Stated as a prerequisite in the README. Out of scope to work around.
 - [The hook calls an external service to find the deployer's public IP] → Use one well-known endpoint (`https://api.ipify.org`), document it, and allow overriding with a `CLIENT_IP` environment variable.
 - [`sqlcmd` (go-sqlcmd) is an extra local tool] → Listed in the README prerequisites with the install command. The hook fails with a clear message if it is missing.
-- [Three App Services cost more than one] → They share one B1 plan. `azd down --purge` removes everything.
+- [Three App Services cost more than one] → They share one free F1 plan. `azd down --purge` removes everything.
 
 ## Open Questions
 
 - Exact Bicep API versions for `Microsoft.Sql/servers` and `Microsoft.Web/sites`. Pick the latest stable ones at implementation time.
+
+### Region: Sweden Central
+At deploy time West Europe rejected new Azure SQL servers (`RegionDoesNotAllowProvisioning`), and the subscription had no App Service quota (B1 or F1) in Germany West Central. Sweden Central has both, and the other demos in this repo already run there. Readers can pick another region with `azd env set AZURE_LOCATION`.

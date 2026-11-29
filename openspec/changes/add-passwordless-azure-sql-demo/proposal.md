@@ -35,4 +35,4 @@ None. The demos created before OpenSpec have no specs.
 - New files only: `azure-sql-database/passwordless/` (Bicep in `infra/`, the .NET 10 API in `src/`, `azure.yaml`, a post-provision script, README) and one row in the root `README.md`.
 - Deploying needs an Azure subscription and the right to create security groups in Microsoft Entra ID (the Graph Bicep extension creates them).
 - Local tools for the post-provision step: Azure Developer CLI, Azure CLI and `sqlcmd` (go-sqlcmd).
-- Costs while deployed: one Basic App Service plan and one serverless Azure SQL Database that pauses when idle.
+- Costs while deployed: a free App Service plan and one serverless Azure SQL Database that pauses when idle.
