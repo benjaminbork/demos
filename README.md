@@ -2,6 +2,8 @@
 
 Demos for my blog at [benjaminbork.com](https://www.benjaminbork.com). Each folder is self-contained and belongs to one post.
 
+New demos are planned as specs with [OpenSpec](https://github.com/Fission-AI/OpenSpec) and built with Claude Code. The specs live in [openspec/](openspec).
+
 ## Demos
 
 | Service | Demo | Blog post | Stack |
