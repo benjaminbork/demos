@@ -1,6 +1,6 @@
 # Integration tests with the Azure SQL Database container 🧪
 
-📖 **Blog article:** [Why use the Azure SQL Database container image](https://www.benjaminbork.com/blog/why-use-the-azure-sql-database-container-image/)
+📖 **Blog article:** [Test against the real Azure SQL Database engine, for free](https://www.benjaminbork.com/blog/why-use-the-azure-sql-database-container-image/)
 
 ![Solution overview](solution-overview.svg)
 

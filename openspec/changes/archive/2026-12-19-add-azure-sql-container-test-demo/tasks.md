@@ -79,7 +79,7 @@
 ## 12. Publish a copy on GitHub
 
 - [x] 12.1 Point the blog post's GitHub link and snippet URLs to `azure-sql-database/container-integration-tests` in `benjaminbork/demos`, and add the demo's row back to the GitHub repository's root `README.md` (stack `Bicep · .NET 11 · EF Core · App Service · Testcontainers · Azure Pipelines`). Keep `azure-pipelines.yml`, the architecture image and its alt text on Azure Repos. Verify the pipeline snippet in the post matches `azure-pipelines.yml`
-- [ ] 12.2 (Benjamin, when the post is published) Copy the demo's files without `.git` to `azure-sql-database/container-integration-tests` in the GitHub `demos` repository, commit them with the root `README.md` row, and push. Verify the GitHub links in the post resolve
+- [x] 12.2 (Benjamin, when the post is published) Copy the demo's files without `.git` to `azure-sql-database/container-integration-tests` in the GitHub `demos` repository, commit them with the root `README.md` row, and push. Verify the GitHub links in the post resolve
 
 ## Workflow follow-up
 
