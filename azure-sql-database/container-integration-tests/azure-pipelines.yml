@@ -1,0 +1,29 @@
+# Runs the integration tests against the Azure SQL Database container on a
+# Microsoft-hosted agent. No secrets, no variable group, no service connection:
+# Testcontainers starts the container and generates the sa password per run.
+
+# Pull requests into main are checked by a build validation branch policy:
+# Azure Repos ignores the pr: block, so there is none here.
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install the .NET 11 SDK
+    inputs:
+      version: 11.x
+
+  - script: dotnet test --report-xunit-trx --results-directory $(Agent.TempDirectory)/TestResults
+    displayName: Run integration tests against the Azure SQL Database container
+
+  - task: PublishTestResults@2
+    displayName: Publish test results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '**/*.trx'
+      searchFolder: $(Agent.TempDirectory)/TestResults

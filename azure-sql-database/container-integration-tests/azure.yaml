@@ -1,0 +1,32 @@
+name: azure-sql-container-integration-tests
+metadata:
+  template: azure-sql-container-integration-tests@0.0.1
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+# The todo API that the integration tests test against the container,
+# here running on App Service with a real Azure SQL Database.
+services:
+  api:
+    project: ./src/Todos.Api
+    language: dotnet
+    host: appservice
+
+# The table and the app's database user live inside the database, so Bicep can't create them.
+# This hook signs in as you (the server's Microsoft Entra admin) and runs
+# src/Todos.Api/schema.sql (the same script the tests use) and infra/sql/users.sql.
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/hooks/postprovision.ps1
+      interactive: true
+      continueOnError: false
+    posix:
+      shell: sh
+      run: ./infra/hooks/postprovision.sh
+      interactive: true
+      continueOnError: false
